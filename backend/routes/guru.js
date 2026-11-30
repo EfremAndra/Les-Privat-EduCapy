@@ -1,22 +1,22 @@
+const express = require("express");
+const db = require("../config/db");
+const { verifyToken } = require("../middlewares/authMiddleware");
+const router = express.Router();
 
+// ----- MIDDLEWARE (GURU) -----
+const isGuru = (req, res, next) => {
+  if (req.user && req.user.role === "guru") {
+    next();
+  } else {
+    return res.status(403).json({
+      status: "error",
+      message: "Akses ditolak: Fitur ini hanya bisa digunakan oleh guru.",
+    });
+  }
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+router.use(verifyToken);
+router.use(isGuru);
 
 // ----- Jdawal kesediaan Guru -----
 router.post("/kesediaan", async (req, res) => {
@@ -180,295 +180,6 @@ router.get("/kalender", async (req, res) => {
   }
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const express = require("express");
-const db = require("../config/db");
-const { verifyToken } = require("../middlewares/authMiddleware");
-
-const router = express.Router();
-
-// Semua endpoint guru membutuhkan token yang valid.
-router.use(verifyToken);
-
 // Mengambil daftar pendaftaran murid yang ditangani guru dengan pagination.
 router.get("/daftar-booking", async (req, res) => {
   const id_guru = req.user.id_user;
@@ -552,12 +263,12 @@ router.get("/daftar-booking", async (req, res) => {
   }
 });
 // query untuk menampilkan jadwal kelas di dashboard guru
-router.get("/dashboard", async (req, res) => {
-  const id_guru = req.user.id_user;
+  router.get("/dashboard", async (req, res) => {
+    const id_guru = req.user.id_user;
 
-  try {
-    // query untuk mengambil lama waktu mengajar
-    const sqlStats = `
+    try {
+      // query untuk mengambil lama waktu mengajar
+      const sqlStats = `
             SELECT 
                 COALESCE(SUM(CASE WHEN pi.status = 'Selesai' THEN TIMESTAMPDIFF(MINUTE, pi.jam_mulai_les, pi.jam_selesai_les) ELSE 0 END) / 60, 0) AS total_jam_mengajar,
                 COUNT(DISTINCT p.id_murid) AS jumlah_murid_aktif,
@@ -569,8 +280,8 @@ router.get("/dashboard", async (req, res) => {
             WHERE jk.id_guru = ?
         `;
 
-    // query untuk mengambil jadwal yang ada di rentang seminggu
-    const sqlJadwalTerdekat = `
+      // query untuk mengambil jadwal yang ada di rentang seminggu
+      const sqlJadwalTerdekat = `
             SELECT 
                 pi.id_penditem,
                 pi.tanggal_mulai AS tanggal_sesi,
@@ -595,8 +306,8 @@ router.get("/dashboard", async (req, res) => {
             LIMIT 3
         `;
 
-    // query untuk mengambil req kelas yang baru aja dibuat
-    const sqlPermintaanKelas = `
+      // query untuk mengambil req kelas yang baru aja dibuat
+      const sqlPermintaanKelas = `
             SELECT 
                 pi.id_penditem,
                 pi.tanggal_mulai AS tanggal_sesi,
@@ -620,47 +331,49 @@ router.get("/dashboard", async (req, res) => {
             LIMIT 2
         `;
 
-    // query yang perlu dieksekusi terdapat 3 query sehingga menggunakan Promies.all untuk memudahkan menjalankan query nya
-    const [[statsResult], [jadwalResult], [permintaanResult]] =
-      await Promise.all([
-        db.query(sqlStats, [id_guru]),
-        db.query(sqlJadwalTerdekat, [id_guru]),
-        db.query(sqlPermintaanKelas, [id_guru]),
-      ]);
+      // query yang perlu dieksekusi terdapat 3 query sehingga menggunakan Promies.all untuk memudahkan menjalankan query nya
+      const [[statsResult], [jadwalResult], [permintaanResult]] =
+        await Promise.all([
+          db.query(sqlStats, [id_guru]),
+          db.query(sqlJadwalTerdekat, [id_guru]),
+          db.query(sqlPermintaanKelas, [id_guru]),
+        ]);
 
-    // menyusun response sesuai yang diminta dashboard page
-    const dashboardData = {
-      statistik: {
-        total_jam_mengajar: parseFloat(
-          statsResult[0].total_jam_mengajar,
-        ).toFixed(1),
-        jumlah_murid_aktif: statsResult[0].jumlah_murid_aktif,
-        total_sesi_aktif: statsResult[0].total_sesi_aktif,
-      },
-      jadwal_minggu_ini: jadwalResult.map((item) => ({
-        id_penditem: item.id_penditem,
-        tanggal: item.tanggal_sesi,
-        waktu: `${item.jam_mulai_les.substring(0, 5)} - ${item.jam_selesai_les.substring(0, 5)}`,
-        mapel: item.nama_mapel,
-        murid: item.nama_murid,
-        deskripsi_kelas: `Kelas ${item.tingkat} ${item.jenjang}`,
-        status: item.status,
-      })),
-      permintaan_kelas: permintaanResult.map((item) => ({
-        id_penditem: item.id_penditem,
-        tanggal: item.tanggal_sesi,
-        waktu: `${item.jam_mulai_les.substring(0, 5)} WIB`,
-        murid: item.nama_murid,
-        deskripsi: `${item.nama_mapel} • ${item.jenjang} Kelas ${item.tingkat}`,
-      })),
-    };
+      // menyusun response sesuai yang diminta dashboard page
+      const dashboardData = {
+        statistik: {
+          total_jam_mengajar: parseFloat(
+            statsResult[0].total_jam_mengajar,
+          ).toFixed(1),
+          jumlah_murid_aktif: statsResult[0].jumlah_murid_aktif,
+          total_sesi_aktif: statsResult[0].total_sesi_aktif,
+        },
+        jadwal_minggu_ini: jadwalResult.map((item) => ({
+          id_penditem: item.id_penditem,
+          tanggal: item.tanggal_sesi,
+          waktu: `${item.jam_mulai_les.substring(0, 5)} - ${item.jam_selesai_les.substring(0, 5)}`,
+          mapel: item.nama_mapel,
+          murid: item.nama_murid,
+          deskripsi_kelas: `Kelas ${item.tingkat} ${item.jenjang}`,
+          status: item.status,
+        })),
+        permintaan_kelas: permintaanResult.map((item) => ({
+          id_penditem: item.id_penditem,
+          tanggal: item.tanggal_sesi,
+          waktu: `${item.jam_mulai_les.substring(0, 5)} WIB`,
+          murid: item.nama_murid,
+          deskripsi: `${item.nama_mapel} • ${item.jenjang} Kelas ${item.tingkat}`,
+        })),
+      };
 
-    res.status(200).json({
-      status: "success",
-      data: dashboardData,
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Terjadi kesalahan pada server" });
-  }
-});
+      res.status(200).json({
+        status: "success",
+        data: dashboardData,
+      });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Terjadi kesalahan pada server" });
+    }
+  });
+
+  module.exports = router;
