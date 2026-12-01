@@ -10,8 +10,8 @@ import {
 import Login from "@/pages/Login";
 import AdminLogin from "./pages/admin/AdminLogin";
 
-import UpperMenu from "./component/ui/uppermenu";
-import Sidebar from "./component/ui/sidebar";
+import UpperMenu from "./components/uppermenu";
+import Sidebar from "./components/sidebar";
 
 import MainPage from "./pages/murid/MainPages";
 import DashboardPage from "./pages/guru/DashboardPage";

@@ -33,11 +33,6 @@ export default function Sidebar({ isExpanded }: SidebarProps) {
   // --- KONFIGURASI MENU MURID ---
   const menuMurid: MenuItem[] = [
     { name: "halaman utama", path: "/MainPage", icon: LayoutDashboard },
-      {
-      name: "ketersediaan jadwal",
-      path: "/guru/ketersediaan-jadwal",
-      icon: CalendarCheck,
-    },
     { name: "jadwalku", path: "/jadwal", icon: CalendarDays },
     { name: "cari kelas", path: "/cari-kelas", icon: Compass },
     {
@@ -54,11 +49,6 @@ export default function Sidebar({ isExpanded }: SidebarProps) {
       name: "ketersediaan jadwal",
       path: "/guru/ketersediaan-jadwal",
       icon: CalendarCheck,
-    },
-    {
-      name: "manajemen kalender",
-      path: "/guru/manajemen-kalender",
-      icon: CalendarDays,
     },
     {
       name: "manajemen kalender",
