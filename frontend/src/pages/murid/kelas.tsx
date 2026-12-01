@@ -177,7 +177,13 @@ export default function Kelas() {
                     tersedia hari ini
                   </span>
                 </div>
-                
+                <button
+                  className="p-2 capitalize text-sm flex items-center gap-2 font-bold text-[#406749]"
+                  onClick={() => setGuruTerpilih(guru)}
+                >
+                  lihat jadwal & book
+                  <MoveRight color="#406749" className="w-5 h-5" />
+                </button>
               </div>
             </div>
           ))}
