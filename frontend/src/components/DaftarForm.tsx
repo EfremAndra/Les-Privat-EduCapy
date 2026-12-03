@@ -243,7 +243,7 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
       alert("Tanggal mulai tidak boleh lebih dari tanggal selesai!");
       return;
     }
-    const sortedSlot = [...slotTerpilih].sort((a, b) =>
+    const sortedSlot = [...slotTerpilih].sort((a, b) => // fitur sorted pada pendaftaran dengan jadwal guru
       a.jamMulaiSpesifik.localeCompare(b.jamMulaiSpesifik),
     );
 
