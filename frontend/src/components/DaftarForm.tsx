@@ -35,7 +35,7 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
   const [jadwal, setJadwal] = useState<any[]>([]);
   // state jadwal peserta mendaftar
   const [jadwalTerbooking, setJadwalTerbooking] = useState<any[]>([]);
-  // fungsi toggle untuk menyimpan slot sesi tersedia yang dipilih murid
+  // fungsi toggle untuk menyimpan slot sesi tersedia yang dipilih murid , pemilihan slot les
   const toggleSlotJam = (jamObj: any) => {
     setSlotTerpilih((prev) => {
       const isSelected = prev.some((p) => p.label === jamObj.label);
@@ -225,7 +225,7 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
       }
     });
   const jamTersedia = Array.from(jamMap.values());
-  // Function suibmit pendaftaran les
+  // Function submit pendaftaran les dan pengiriman pendaftaran
   const handleSubmitBooking = async () => {
     if (
       !mapelTerpilih ||
@@ -370,8 +370,8 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
               <X className="w-6 h-6 text-slate-400 hover:text-slate-600" />
             </button>
           </div>
-
-          {/* FORM AREA */}
+                
+          {/* FORM AREA */} 
           <div className="flex flex-col flex-1 overflow-y-auto py-6 px-2 gap-7">
             {/* Step 1: Mapel */}
             <div className="flex flex-col gap-3">
