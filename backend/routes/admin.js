@@ -366,3 +366,120 @@ router.get("/dashboard", async (req, res) => {
     res.status(500).json({ message: "Terjadi kesalahan pada server" });
   }
 });
+
+// ==========================================
+// WP 7.1.6: PENGELOLAAN PENDAFTARAN OLEH ADMIN
+// ==========================================
+
+// 1. GET: Mengambil seluruh daftar pendaftaran les murid
+router.get("/pendaftaran", async (req, res) => {
+  try {
+    const query = `
+      SELECT 
+        pi.id_penditem,
+        pi.id_daftar,
+        pi.id_jadwal,
+        pi.id_mapel,
+        pi.tanggal_mulai,
+        pi.tanggal_selesai,
+        pi.jam_mulai_les,
+        pi.jam_selesai_les,
+        pi.status,
+        pi.created_at,
+        j.hari_mengajar,
+        u_murid.id_user AS id_murid,
+        u_murid.nama AS nama_murid,
+        u_murid.email AS email_murid,
+        u_guru.id_user AS id_guru,
+        u_guru.nama AS nama_guru,
+        mp.nama AS nama_mapel,
+        tp.jenjang,
+        tp.tingkat
+      FROM pendaftaran_item pi
+      JOIN pendaftaran p ON pi.id_daftar = p.id_daftar
+      JOIN user u_murid ON p.id_murid = u_murid.id_user
+      JOIN jadwal j ON pi.id_jadwal = j.id_jadwal
+      JOIN jadwal_kesediaan jk ON j.id_kesediaan = jk.id_kesediaan
+      JOIN user u_guru ON jk.id_guru = u_guru.id_user
+      JOIN mata_pelajaran mp ON pi.id_mapel = mp.id_mapel
+      LEFT JOIN tingkat_pendidikan tp ON mp.id_pendidikan = tp.id_pendidikan
+      ORDER BY pi.id_penditem DESC
+    `;
+
+    const [rows] = await db.query(query);
+
+    return res.status(200).json({
+      status: "success",
+      data: rows,
+    });
+  } catch (error) {
+    console.error("Gagal mengambil data pendaftaran:", error);
+    return res
+      .status(500)
+      .json({ message: "Gagal mengambil data pendaftaran dari server" });
+  }
+});
+
+// 2. PUT: Mengubah status pendaftaran ('Mendatang', 'Selesai', 'Batal')
+router.put("/pendaftaran/:id/status", async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+
+  const allowedStatus = ["Mendatang", "Selesai", "Batal"];
+  if (!allowedStatus.includes(status)) {
+    return res.status(400).json({ message: "Status pendaftaran tidak valid!" });
+  }
+
+  try {
+    const [result] = await db.query(
+      "UPDATE pendaftaran_item SET status = ? WHERE id_penditem = ?",
+      [status, id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res
+        .status(404)
+        .json({ message: "Data pendaftaran tidak ditemukan" });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      message: "Status pendaftaran berhasil diperbarui",
+    });
+  } catch (error) {
+    console.error("Gagal memperbarui status pendaftaran:", error);
+    return res
+      .status(500)
+      .json({ message: "Terjadi kesalahan saat memperbarui status" });
+  }
+});
+
+// 3. DELETE: Menghapus data pendaftaran
+router.delete("/pendaftaran/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const [result] = await db.query(
+      "DELETE FROM pendaftaran_item WHERE id_penditem = ?",
+      [id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res
+        .status(404)
+        .json({ message: "Data pendaftaran tidak ditemukan" });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      message: "Data pendaftaran berhasil dihapus",
+    });
+  } catch (error) {
+    console.error("Gagal menghapus data pendaftaran:", error);
+    return res
+      .status(500)
+      .json({ message: "Terjadi kesalahan saat menghapus data pendaftaran" });
+  }
+});
+
+module.exports = router;

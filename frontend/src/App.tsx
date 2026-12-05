@@ -22,6 +22,7 @@ import ManajemenKalender from "./pages/guru/ManajemenKalender";
 import ManajemenMurid from "@/pages/admin/ManajemenMurid";
 import ManajemenGuru from "@/pages/admin/ManajemenGuru";
 import ManajemenPelajaran from "@/pages/admin/ManajemenPelajaran";
+import ManajemenPendaftaran from "@/pages/admin/ManajemenPendaftaran";
 
 
 import { getRoleFromToken } from "@/lib/utils";
@@ -169,6 +170,11 @@ function App() {
             <Route
               path="/admin/manajemen-pelajaran"
               element={<ManajemenPelajaran />}
+            />
+
+            <Route
+              path="/admin/manajemen-pendaftaran"
+              element={<ManajemenPendaftaran />}
             />
           </Route>
         </Route>

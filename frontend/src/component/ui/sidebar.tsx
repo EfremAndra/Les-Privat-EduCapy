@@ -82,6 +82,11 @@ export default function Sidebar({ isExpanded }: SidebarProps) {
       path: "/admin/manajemen-pelajaran",
       icon: Book,
     },
+    {
+      name: "Manajemen Pendaftaran",
+      path: "/admin/manajemen-pendaftaran",
+      icon: CalendarCheck,
+    },
   ];
 
   // Menu dirender berdasarkan role yang dilocalstorage
