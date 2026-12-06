@@ -22,6 +22,8 @@ import KetersediaanPage from "./pages/guru/KetersediaanPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ManajemenKalender from "./pages/guru/ManajemenKalender";
 
+import DaftarBooking from "./pages/guru/DaftarBooking";
+
 import ManajemenMurid from "@/pages/admin/ManajemenMurid";
 import ManajemenGuru from "@/pages/admin/ManajemenGuru";
 import ManajemenPelajaran from "@/pages/admin/ManajemenPelajaran";
@@ -155,6 +157,7 @@ function App() {
             path="/guru/manajemen-kalender"
             element={<ManajemenKalender />}
           />
+          <Route path="/guru/daftar-booking" element={<DaftarBooking />} />
         </Route>
 
         {/* Admin route */}
