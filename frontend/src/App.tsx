@@ -16,6 +16,7 @@ import Sidebar from "./components/sidebar";
 import MainPage from "./pages/murid/MainPages";
 import Kelas from "./pages/murid/kelas";
 import Jadwal from "./pages/murid/Jadwal";
+import RiwayatKelas from "./pages/murid/RiwayatKelas";
 import DashboardPage from "./pages/guru/DashboardPage";
 import KetersediaanPage from "./pages/guru/KetersediaanPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -137,6 +138,7 @@ function App() {
             <Route path="/MainPage" element={<MainPage />} />
             <Route path="/cari-kelas" element={<Kelas />} />
             <Route path="/Jadwal" element={<Jadwal />} /> 
+            <Route path="/riwayat-kelas" element={<RiwayatKelas />} />
           </Route>
         </Route>
 
