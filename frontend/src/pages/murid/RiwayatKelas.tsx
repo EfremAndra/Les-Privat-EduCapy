@@ -5,7 +5,7 @@ import {
   TriangleAlert,
   TrashIcon,
 } from "lucide-react";
-import DetailSesi from "../components/DetailSesi";
+import DetailSesi from "../../components/DetailSesi";
 import { useState, useEffect } from "react";
 export default function RiwayatKelas() {
   const token = localStorage.getItem("token");
