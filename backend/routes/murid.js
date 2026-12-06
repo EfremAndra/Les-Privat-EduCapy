@@ -96,7 +96,7 @@ router.get("/jadwal/:id_guru", async (req, res) => {
     return res.status(500).json({ error: "gagal mengambil data jadwal" });
   }
 });
-// post method untuk menyimmpan hasil pendaftaran kelas/les murid
+// post method untuk menyimmpan hasil pendaftaran kelas/les murid , , sinkronisasi pendaftaran dengan jadwal guru
 router.post("/booking", verifyToken, async (req, res) => {
   const id_murid = req.user.id_user;
   const { jadwal_list, nama_mapel, tanggal_mulai, tanggal_selesai } = req.body;

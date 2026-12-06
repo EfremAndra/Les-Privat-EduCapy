@@ -66,7 +66,7 @@ export default function ManajemenKalender() {
     });
   }, [currentDate, now]);
 
-  const fetchAgenda = useCallback(async () => {
+  const fetchAgenda = useCallback(async () => { //, sinkronisasi pendaftaran dengan jadwal guru
     setIsLoading(true);
     setError("");
     try {
@@ -283,7 +283,7 @@ export default function ManajemenKalender() {
                   style={{ top: `${currentTimePosition}px` }}
                 >
                   <div className="bg-blue-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded ml-2 relative -top-[11px]">
-                    {currentHour.toString().padStart(2, "0")}:
+                    {currentHour.toString().padStart(2, "0")}: //setting hour
                     {currentMinute.toString().padStart(2, "0")}
                   </div>
                 </div>

@@ -110,7 +110,7 @@ router.post("/kesediaan", async (req, res) => {
   }
 });
 
-// ----- Get Kalender -----
+// ----- Get Kalender -----  , sinkronisasi pendaftaran dengan jadwal guru
 
 router.get("/kalender", async (req, res) => {
   const { start_date, end_date } = req.query;
