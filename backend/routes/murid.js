@@ -59,7 +59,7 @@ router.get("/cari-guru", async (req, res) => {
   }
 });
 
-// get method untuk jadwal booking berdasarkan id guru
+// get method untuk jadwal booking berdasarkan id guru, Pembaruan Status Ketersediaan Jadwal
 router.get("/jadwal/:id_guru", async (req, res) => {
   const idGuru = req.params.id_guru;
   try {

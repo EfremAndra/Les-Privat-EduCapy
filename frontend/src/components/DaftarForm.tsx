@@ -46,7 +46,7 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
       }
     });
   };
-  // fetch jadwal guru dan jadwal guru yang telah di book
+  // fetch jadwal guru dan jadwal guru yang telah di book , Pembaruan Status Ketersediaan Jadwal
   useEffect(() => {
     const fetchJadwal = async () => {
       try {
