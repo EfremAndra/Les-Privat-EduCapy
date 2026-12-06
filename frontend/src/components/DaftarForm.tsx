@@ -225,7 +225,7 @@ export default function DaftarForm({ guru, onClose }: FormDaftarProps) {
       }
     });
   const jamTersedia = Array.from(jamMap.values());
-  // Function submit pendaftaran les dan pengiriman pendaftaran
+  // Function suibmit pendaftaran les
   const handleSubmitBooking = async () => {
     if (
       !mapelTerpilih ||
